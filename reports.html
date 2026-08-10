@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance Report | USS Student Event Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f6fed'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial'%3EE%3C/text%3E%3C/svg%3E">
+<!-- External stylesheet - the only stylesheet used across the mockup (no internal or inline styles) -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="brand">USS Student Event Hub</div>
+    <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="event-details.html">Event Details</a>
+        <a href="register.html">Register</a>
+        <a href="organiser-dashboard.html">Organiser Dashboard</a>
+        <a href="reports-overview.html" class="active">Reports</a>
+    </nav>
+</header>
+
+<main class="page">
+    <a class="back-link" href="organiser-dashboard.html">&larr; Back to dashboard</a>
+
+    <h1>Attendance Report: Resume &amp; LinkedIn Building</h1>
+    <p class="event-meta">Wednesday 10 September &middot; 2:00pm &middot; Careers Hub</p>
+
+    <div class="stat-row">
+        <div class="stat-box"><span class="stat-num">42</span><span class="stat-label">Registered</span></div>
+        <div class="stat-box"><span class="stat-num">36</span><span class="stat-label">Attended</span></div>
+        <div class="stat-box"><span class="stat-num">86%</span><span class="stat-label">Attendance Rate</span></div>
+    </div>
+
+    <h2 class="section-title">Registration &amp; Attendance List</h2>
+    <table class="dash-table">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Registered</th>
+                <th>Attended</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>11234501</td><td>A. Nguyen</td><td>&#10003;</td><td>&#10003;</td></tr>
+            <tr><td>11234502</td><td>B. Chen</td><td>&#10003;</td><td>&#10003;</td></tr>
+            <tr><td>11234503</td><td>C. Okafor</td><td>&#10003;</td><td>&mdash;</td></tr>
+            <tr><td>11234504</td><td>D. Patel</td><td>&#10003;</td><td>&#10003;</td></tr>
+            <tr><td>11234505</td><td>E. Romero</td><td>&#10003;</td><td>&#10003;</td></tr>
+        </tbody>
+    </table>
+
+    <div class="export-row">
+        <a class="btn-secondary" href="#">Export as CSV</a>
+        <a class="btn-secondary" href="#">Export as PDF</a>
+    </div>
+
+    <p class="mockup-note">Mockup only &mdash; illustrates the simple attendance report requested in the brief. Full data (all 42 records) and export formats will be confirmed during Development.</p>
+</main>
+
+<footer class="site-footer">
+    <p>&copy; University Student Services &mdash; Student Event Management Website (Mockup)</p>
+</footer>
+
+</body>
+</html>

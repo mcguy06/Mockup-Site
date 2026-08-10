@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | USS Student Event Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f6fed'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial'%3EE%3C/text%3E%3C/svg%3E">
+<!-- External stylesheet - the only stylesheet used across the mockup (no internal or inline styles) -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="brand">USS Student Event Hub</div>
+    <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="event-details.html">Event Details</a>
+        <a href="register.html" class="active">Register</a>
+        <a href="organiser-dashboard.html">Organiser Dashboard</a>
+        <a href="reports-overview.html">Reports</a>
+    </nav>
+</header>
+
+<main class="page narrow">
+    <a id="backLink" class="back-link" href="index.html">&larr; Back to event</a>
+
+    <h1 id="regTitle">Register</h1>
+    <p id="regMeta" class="event-meta"></p>
+
+    <form class="register-form" action="#" method="post">
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" name="fullName" placeholder="e.g. Steve Smith" required>
+
+        <label for="studentId">Student ID</label>
+        <input type="text" id="studentId" name="studentId" placeholder="e.g. 11234567" required>
+
+        <label for="email">Student email</label>
+        <input type="email" id="email" name="email" placeholder="e.g. SteveSmith@student.csu.edu.au" required>
+
+        <label for="reminder">Reminder preference</label>
+        <select id="reminder" name="reminder">
+            <option value="email">Email &mdash; 24 hours before</option>
+            <option value="email-1h">Email &mdash; 1 hour before</option>
+            <option value="none">No reminder</option>
+        </select>
+
+        <button type="submit" class="btn-primary full-width">Confirm Registration</button>
+    </form>
+
+    <div class="confirmation-box">
+        <h3>What happens next</h3>
+        <p>You'll receive an email confirmation immediately, plus a reminder before the event. Organisers will see your registration on their dashboard straight away.</p>
+    </div>
+
+    <p class="mockup-note">Mockup only &mdash; this form does not submit real data. Final validation and notification logic will be built during Development.</p>
+</main>
+
+<footer class="site-footer">
+    <p>&copy; University Student Services &mdash; Student Event Management Website (Mockup)</p>
+</footer>
+
+<script>
+    // This page is shared by every event on the site. The event is identified
+    // by a "?event=<slug>" query parameter (e.g. register.html?event=trivia-night)
+    // set on each event's "Register Now" button, and the fields below are filled
+    // in from this small lookup table - no separate register page is needed per event.
+    var eventData = {
+        "welcome-day": {
+            title: "New Student Welcome Day",
+            meta: "Monday 1 September · 10:00am – 1:00pm · Union Hall",
+            back: "event-welcome-day.html"
+        },
+        "resume-linkedin": {
+            title: "Resume & LinkedIn Building",
+            meta: "Wednesday 10 September · 2:00pm – 3:30pm · Careers Hub, Building 4",
+            back: "event-details.html"
+        },
+        "trivia-night": {
+            title: "Trivia Night",
+            meta: "Friday 19 September · 6:30pm – 9:00pm · Student Bar",
+            back: "event-trivia-night.html"
+        },
+        "study-skills": {
+            title: "Study Skills for Exams",
+            meta: "Tuesday 14 October · 1:00pm – 2:00pm · Library Room 3",
+            back: "event-study-skills.html"
+        }
+    };
+
+    var params = new URLSearchParams(window.location.search);
+    var slug = params.get("event") || "resume-linkedin";
+    var info = eventData[slug] || eventData["resume-linkedin"];
+
+    document.getElementById("regTitle").textContent = "Register: " + info.title;
+    document.getElementById("regMeta").textContent = info.meta;
+    document.getElementById("backLink").setAttribute("href", info.back);
+    document.getElementById("backLink").textContent = "← Back to event";
+</script>
+
+</body>
+</html>
